@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Resume</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 0.75in;
+        }
+
+        body {
+            font-family: 'Helvetica', sans-serif;
+            color: #000;
+            line-height: 1.4;
+            font-size: 10.5pt;
+        }
+
+        /* HEADER */
+        .header {
+            text-align: center;
+            /* User requested centered or left. Center is standard for ATS headers often. */
+            margin-bottom: 20px;
+        }
+
+        .name {
+            font-size: 16pt;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .contact-info {
+            font-size: 10pt;
+        }
+
+        /* SECTIONS */
+        .section-title {
+            font-size: 12pt;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-bottom: 1px solid #000;
+            margin-top: 15px;
+            margin-bottom: 8px;
+            padding-bottom: 2px;
+            letter-spacing: 0.5px;
+        }
+
+        .entry {
+            margin-bottom: 10px;
+        }
+
+        .entry-header {
+            font-weight: bold;
+        }
+
+        .entry-sub {
+            font-style: italic;
+        }
+
+        /* Bullet Lists */
+        ul {
+            margin: 2px 0 5px 18px;
+            padding: 0;
+        }
+
+        li {
+            margin-bottom: 2px;
+            text-align: justify;
+        }
+
+        /* EDUCATION LIST (Table-free) */
+        .edu-entry {
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 1. HEADER (Mandatory First) -->
+    <div class="header">
+        <div class="name">{{ data.name }}</div>
+        <div class="contact-info">
+            {{ data.contact }}
+            {% if data.email and data.email != 'NA' %} | {{ data.email }}{% endif %}
+            {% if data.linkedin and data.linkedin != 'NA' %} | {{ data.linkedin }}{% endif %}
+        </div>
+    </div>
+
+    <!-- 2. WORK EXPERIENCE -->
+    {% if data.company and data.company != 'NA' %}
+    <div class="section-title">WORK EXPERIENCE</div>
+    <div class="entry">
+        <!-- Strictly: Company Name, Job Title, Year/Duration -->
+        <div class="entry-header">
+            {{ data.company }}
+            {% if data.job_title and data.job_title != 'NA' %} | {{ data.job_title }}{% endif %}
+        </div>
+        <div class="entry-sub">
+            {{ data.duration }}
+        </div>
+        {% if data.responsibilities and data.responsibilities != 'NA' %}
+        <ul>
+            {% for bullet in data.responsibilities %}
+            <li>{{ bullet }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <!-- 3. PROJECTS -->
+    {% if data.project_title and data.project_title != 'NA' %}
+    <div class="section-title">PROJECTS</div>
+    <div class="entry">
+        <div class="entry-header">
+            {{ data.project_title }}
+            {% if data.project_type and data.project_type != 'NA' %} - {{ data.project_type }}{% endif %}
+        </div>
+        <div class="entry-sub">
+            {{ data.project_year }}
+        </div>
+        {% if data.project_desc and data.project_desc != 'NA' %}
+        <ul>
+            {% for bullet in data.project_desc %}
+            <li>{{ bullet }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <!-- 4. EDUCATIONAL QUALIFICATIONS -->
+    {% if (data.edu_ug_degree and data.edu_ug_degree != 'NA') or (data.edu_12_degree and data.edu_12_degree != 'NA') or
+    (data.edu_10_degree and data.edu_10_degree != 'NA') %}
+    <div class="section-title">EDUCATIONAL QUALIFICATIONS</div>
+
+    <!-- Undergrad -->
+    {% if data.edu_ug_degree and data.edu_ug_degree != 'NA' %}
+    <div class="edu-entry">
+        <span style="font-weight: bold;">{{ data.edu_ug_degree }}</span><br>
+        {{ data.edu_ug_inst }} | {{ data.edu_ug_year }}<br>
+        {% if data.edu_ug_cgpa and data.edu_ug_cgpa != 'NA' %}CGPA/Percentage: {{ data.edu_ug_cgpa }}{% endif %}
+    </div>
+    {% endif %}
+
+    <!-- 12th -->
+    {% if data.edu_12_degree and data.edu_12_degree != 'NA' %}
+    <div class="edu-entry">
+        <span style="font-weight: bold;">{{ data.edu_12_degree }}</span><br>
+        {{ data.edu_12_inst }} | {{ data.edu_12_year }}<br>
+        {% if data.edu_12_cgpa and data.edu_12_cgpa != 'NA' %}Percentage: {{ data.edu_12_cgpa }}{% endif %}
+    </div>
+    {% endif %}
+
+    <!-- 10th -->
+    {% if data.edu_10_degree and data.edu_10_degree != 'NA' %}
+    <div class="edu-entry">
+        <span style="font-weight: bold;">{{ data.edu_10_degree }}</span><br>
+        {{ data.edu_10_inst }} | {{ data.edu_10_year }}<br>
+        {% if data.edu_10_cgpa and data.edu_10_cgpa != 'NA' %}Percentage: {{ data.edu_10_cgpa }}{% endif %}
+    </div>
+    {% endif %}
+
+    {% endif %}
+
+    <!-- 5. TECHNICAL SKILLS -->
+    {% if data.tech_skills and data.tech_skills != 'NA' %}
+    <div class="section-title">TECHNICAL SKILLS</div>
+    <div style="margin-left: 18px;">
+        <ul>
+            {% for skill in data.tech_skills %}
+            <li>{{ skill }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+</body>
+
+</html>

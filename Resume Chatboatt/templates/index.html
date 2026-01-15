@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="hero">
+    <h1>Build Your Professional Resume in Minutes</h1>
+    <p>Our AI-powered chatbot guides you step-by-step to create an ATS-friendly resume.</p>
+    <br>
+    <a href="{{ url_for('register') }}" class="btn">Get Started Now</a>
+</section>
+
+<section class="features">
+    <div class="feature-card">
+        <h3>Conversational Interface</h3>
+        <p>No more filling out boring forms. Just chat with our bot and we'll do the rest.</p>
+    </div>
+    <div class="feature-card">
+        <h3>ATS-Friendly Templates</h3>
+        <p>Expertly designed templates that ensure your resume gets past screening software.</p>
+    </div>
+    <div class="feature-card">
+        <h3>Smart Recommendations</h3>
+        <p>Get personalized job role suggestions and course recommendations based on your skills.</p>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="admin-container" style="padding: 2rem;">
+    <h2>Admin Dashboard</h2>
+
+    <div class="stats-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 2rem;">
+        <div class="stat-card"
+            style="padding: 2rem; background: white; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+            <h3>Total Users</h3>
+            <p style="font-size: 2rem; font-weight: bold; color: var(--accent-color);">0</p>
+        </div>
+        <div class="stat-card"
+            style="padding: 2rem; background: white; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+            <h3>Resumes Generated</h3>
+            <p style="font-size: 2rem; font-weight: bold; color: var(--accent-color);">0</p>
+        </div>
+        <div class="stat-card"
+            style="padding: 2rem; background: white; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+            <h3>Popular Job Role</h3>
+            <p style="font-size: 1.5rem; font-weight: bold; color: var(--accent-color);">Data Analyst</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

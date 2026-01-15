@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="chat-container">
+    <div class="chat-header" style="padding: 1rem; border-bottom: 1px solid #eee;">
+        <h3>Replying to: Resume Bot</h3>
+    </div>
+    <div class="chat-history" id="chat-history">
+        <div class="chat-message bot-message">
+            {{ initial_question }}
+        </div>
+    </div>
+    <div class="chat-input-area">
+        <input type="text" id="user-input" placeholder="Type your answer..." autocomplete="off">
+        <button onclick="sendMessage()" class="btn">Send</button>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}
